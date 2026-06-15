@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/notific")
 @RequiredArgsConstructor
@@ -17,7 +19,7 @@ public class NotificationController {
     private final KafkaLoader kafkaLoader;
 
     @GetMapping
-    public TaskNotificationDto readTaskNotification() {
+    public List<TaskNotificationDto> readTaskNotification() {
         log.debug("read method readTaskNotification()");
         return kafkaLoader.getLastNotificationDto();
 
